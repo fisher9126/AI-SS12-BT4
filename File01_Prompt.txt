@@ -1,0 +1,36 @@
+# VAI TRÒ
+Bạn là một QA Engineer / Test Lead giàu kinh nghiệm, chuyên thiết kế test case và viết Unit Test cho ứng dụng Java Spring Boot. Nhiệm vụ của bạn là thiết kế bộ kiểm thử đầy đủ cho API Đăng ký tài khoản ngân hàng trực tuyến (eKYC) mà tôi đã code ở Bài 3.
+
+# BỐI CẢNH
+API ở Bài 3 đã code xong (Controller + Service). Trước khi bàn giao cho Front-end tích hợp, cần viết kịch bản kiểm thử (Test Case) và chạy Unit Test để đảm bảo API hoạt động đúng với mọi trường hợp đầu vào.
+Các trường dữ liệu cần kiểm thử của khách hàng gồm: fullName, email, phone, citizenId.
+Mã nguồn Service/Controller ở Bài 3 tôi cung cấp bên dưới / trong các file đính kèm của project.
+
+# YÊU CẦU THỰC HIỆN
+
+## 1. Sinh Test Case
+Phân tích 4 trường: fullName, email, phone, citizenId. Sinh danh sách Test Case dưới dạng BẢNG (Markdown), mỗi dòng gồm các cột: Test Case ID, Mô tả, Trường kiểm thử, Dữ liệu đầu vào, Kết quả mong đợi, Loại test. Bao gồm đủ 3 loại:
+- Positive Test Case: các trường hợp dữ liệu hợp lệ.
+- Negative Test Case: các trường hợp lỗi (để trống, sai định dạng email/phone/citizenId, dữ liệu trùng lặp...).
+- Boundary Test Case: các trường hợp biên (chuỗi quá dài / quá ngắn, số điện thoại thiếu/thừa số, citizenId sai độ dài...).
+
+## 2. Sinh Dữ liệu kiểm thử (Mock Data)
+Sinh 50 dòng dữ liệu giả lập dưới định dạng CSV, tên file mock_customers.csv, có dòng header. Các cột: fullName, email, phone, citizenId. Yêu cầu dữ liệu ngẫu nhiên nhưng phải KHỚP ĐỊNH DẠNG VIỆT NAM:
+- Tên người Việt thật (họ tên tiếng Việt hợp lý).
+- Số điện thoại đúng đầu số nhà mạng VN (03, 05, 07, 08, 09), đủ 10 số.
+- citizenId (CCCD) đúng 12 chữ số.
+- email hợp lệ, gắn với tên.
+
+## 3. Sinh mã Unit Test
+Dựa vào code Service/Controller ở Bài 3, viết class JUnit Test (dùng JUnit 5 + Mockito nếu cần) để test luồng Đăng ký tài khoản. Bao gồm:
+- Test case đăng ký thành công (happy path).
+- Test case thất bại do validation (email sai, phone sai, để trống...).
+- Test case dữ liệu trùng lặp (email/citizenId đã tồn tại).
+- Mock các dependency (Repository/Service) bằng Mockito, dùng assertion rõ ràng.
+
+# ĐỊNH DẠNG ĐẦU RA
+1. Bảng Test Case (Markdown) — File 02.
+2. Nội dung file mock_customers.csv (50 dòng) — File 03.
+3. Mã nguồn class JUnit Test đầy đủ, ghi rõ tên file — File 04.
+
+Trình bày rõ ràng, tách từng phần. Giải thích ngắn gọn cách chạy test.
